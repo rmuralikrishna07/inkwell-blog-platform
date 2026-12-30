@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inkwell — Stories &amp; Conversations</title>
+  <meta name="description" content="A calm, modern blogging platform for thoughtful essays, technical writing, and community conversations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3Cpath d='M9 23c4-1 7-4 10-9l4-5c-3 0-7 2-10 6-2 3-3 5-4 8z' fill='%23FAF9F6'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" data-link aria-label="Inkwell Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+            <circle cx="11" cy="11" r="2"/>
+          </svg>
+        </span>
+        <span class="brand-name">Inkwell</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="/" class="nav-link" data-link data-nav="home">Stories</a>
+        <a href="/my-posts" class="nav-link auth-only hidden" data-link data-nav="mine">My Stories</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <div id="header-guest" class="header-guest">
+          <button type="button" class="btn btn-ghost" id="btn-open-login">Sign in</button>
+          <button type="button" class="btn btn-primary" id="btn-open-register">Get started</button>
+        </div>
+
+        <div id="header-user" class="header-user hidden">
+          <a href="/write" class="btn btn-primary btn-write" data-link>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            <span>Write</span>
+          </a>
+          <div class="user-menu-wrap">
+            <button type="button" class="avatar-btn" id="user-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Open account menu">
+              <span class="avatar avatar-sm" id="header-avatar">U</span>
+            </button>
+            <div class="dropdown-menu hidden" id="user-dropdown" role="menu">
+              <div class="dropdown-header">
+                <strong id="dropdown-display-name">User</strong>
+                <span id="dropdown-username">@user</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="/my-posts" class="dropdown-item" data-link role="menuitem">My Stories</a>
+              <a href="/write" class="dropdown-item" data-link role="menuitem">Write a Story</a>
+              <button type="button" class="dropdown-item" id="btn-open-profile" role="menuitem">Edit Profile</button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item dropdown-danger" id="btn-logout" role="menuitem">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <!-- SPA views render here -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Inkwell</span>
+        <span class="footer-sep">&middot;</span>
+        <span class="muted">Thoughtful publishing &amp; threaded conversations</span>
+      </div>
+      <div class="footer-meta muted">
+        <span>REST API &amp; SQLite Powered</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card modal-auth">
+      <button type="button" class="modal-close" data-close-modal="auth-modal" aria-label="Close modal">&times;</button>
+      <div class="auth-heading">
+        <h2 id="auth-modal-title">Welcome back</h2>
+        <p class="muted" id="auth-modal-subtitle">Sign in to publish stories, like essays, and join conversations.</p>
+      </div>
+      <div class="tab-bar auth-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-auth-tab="login" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" class="tab-btn" data-auth-tab="register" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <div class="form-alert hidden" id="auth-error" role="alert"></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="login-identifier">Email or username</label>
+          <input type="text" id="login-identifier" name="identifier" placeholder="elena@inkwell.dev" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-toggle-pw="login-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Sign in</button>
+        <div class="demo-hint">
+          <span>Exploring? Try a demo author:</span>
+          <button type="button" class="demo-fill-btn" id="btn-fill-demo">Fill Elena (Password123!)</button>
+        </div>
+      </form>
+
+      <form id="register-form" class="auth-form hidden" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-display-name">Display name</label>
+            <input type="text" id="reg-display-name" name="displayName" placeholder="Alex Rivera" required>
+          </div>
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" name="username" placeholder="alexrivera" autocomplete="username" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" name="email" placeholder="alex@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="reg-password">Password <span class="muted">(min. 8 characters)</span></label>
+          <div class="password-wrap">
+            <input type="password" id="reg-password" name="password" placeholder="Create a strong password" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" data-toggle-pw="reg-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="register-submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop hidden" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="profile-modal" aria-label="Close modal">&times;</button>
+      <div class="auth-heading">
+        <h2 id="profile-modal-title">Edit Profile</h2>
+        <p class="muted">Update how your name and bio appear alongside your stories and comments.</p>
+      </div>
+      <div class="form-alert hidden" id="profile-error" role="alert"></div>
+      <form id="profile-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="profile-display-name">Display name</label>
+          <input type="text" id="profile-display-name" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="profile-bio">Short bio</label>
+          <textarea id="profile-bio" rows="3" maxlength="280" placeholder="A sentence or two about what you write..."></textarea>
+        </div>
+        <div class="field">
+          <label>Avatar color</label>
+          <div class="swatch-row" id="profile-color-swatches"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="profile-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="profile-submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card modal-sm">
+      <h3 id="confirm-title">Are you sure?</h3>
+      <p class="muted" id="confirm-message">This action cannot be undone.</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/markdown.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
